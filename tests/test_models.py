@@ -22,13 +22,13 @@ def test_defaults_to_drafts():
 @pytest.mark.parametrize("field,value", [
     ("title", "   "), ("title", "x" * 151),
     ("content", ""), ("content", "x" * 50_001),
-    ("status", "hiden"), ("published_on", ""),
+    ("status", "hidden"), ("published_on", ""),
 ])
 def test_rejects_bad_input(field, value):
     with pytest.raises(ValidationError):
         make(**{field: value})
 
 
-def test_normolises_line_endings():
+def test_normalises_line_endings():
     assert make(content="one\r\ntwo").content == "one\ntwo"
 
